@@ -1,0 +1,26 @@
+name: macOS build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check localizations
+        run: Tests/check-localizations.sh
+      - name: Build application
+        run: ./build.sh
+      - name: Mount the demo and verify file operations
+        run: Tests/smoke.sh "build/$(uname -m)/MTP Finder.app"

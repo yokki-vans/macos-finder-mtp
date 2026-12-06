@@ -1,0 +1,4 @@
+module CLibMTP [system] {
+    header "shim.h"
+    export *
+}
